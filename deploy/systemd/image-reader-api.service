@@ -1,0 +1,17 @@
+[Unit]
+Description=Image Reader FastAPI Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/service-image-reader
+EnvironmentFile=-%h/service-image-reader/local.env
+Environment=PYTHONPATH=%h
+Environment=PORT=55010
+ExecStart=%h/service-image-reader/venv/bin/python %h/service-image-reader/scripts/run_api.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

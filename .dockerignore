@@ -1,0 +1,10 @@
+venv/
+models/
+outputs/
+data/
+tests/
+local.env
+__pycache__/
+*.pyc
+sample_image.txt
+scripts/run_sample_image_analysis.py

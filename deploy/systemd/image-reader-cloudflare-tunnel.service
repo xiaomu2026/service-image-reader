@@ -1,0 +1,16 @@
+[Unit]
+Description=Image Reader Cloudflare Tunnel (service-image-reader.kukukala.com)
+After=network-online.target image-reader-api.service
+Wants=network-online.target image-reader-api.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/service-image-reader
+EnvironmentFile=%h/service-image-reader/local.env
+ExecStartPre=/usr/bin/nm-online -q --timeout=30
+ExecStart=/bin/bash -lc 'exec %h/.local/bin/run-cloudflared-main-route.sh tunnel --no-autoupdate --protocol http2 run --token "$CLOUDFLARE_TUNNEL_TOKEN"'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,367 @@
+# Image Reader API Migration Implementation Plan
+
+> **For agentic workers:** REQUIRED: Use superpowers:subagent-driven-development (if subagents available) or superpowers:executing-plans to implement this plan. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Bring up the copied `image_read` project on the remote machine as a working user-level systemd service named `image-reader-api.service`, running from `~/service-image-reader` on local port `55010`.
+
+**Architecture:** Reuse the copied application code and model directory under `~/service-image-reader`, create a clean Python virtual environment on the remote machine, then create a remote-specific user systemd unit instead of reusing the hard-coded unit template from the repo. Verify the service locally through `127.0.0.1:55010` and, if possible, through the LAN IP.
+
+**Tech Stack:** Linux, Python 3.12, venv, pip, PyTorch, FastAPI, uvicorn, user-level systemd, NVIDIA GPU
+
+---
+
+## Scope And Constraints
+
+- Project directory on the remote machine must be `~/service-image-reader`
+- Service name must be `image-reader-api.service`
+- Service port must be `55010`
+- Do not configure or mention `cloudflared`
+- Do not reuse a copied `venv/`
+- Do not reuse a copied `data/jobs.sqlite3`
+- If the model directory `~/service-image-reader/models/3b` is missing, stop and report that the model was not copied
+
+## Files To Create Or Modify
+
+- Create: `~/service-image-reader/venv/`
+- Create: `~/.config/systemd/user/image-reader-api.service`
+- Create on first successful service start: `~/service-image-reader/data/jobs.sqlite3`
+- Optional cleanup: remove `~/service-image-reader/venv/` if copied from another machine
+- Optional cleanup: remove `~/service-image-reader/data/jobs.sqlite3` if copied from another machine
+
+## Chunk 1: Inspect The Remote Machine
+
+### Task 1: Confirm runtime prerequisites
+
+**Files:**
+- Inspect: `~/service-image-reader/requirements.txt`
+- Inspect: `~/service-image-reader/scripts/run_api.py`
+- Inspect: `~/service-image-reader/deploy/systemd/image-read-api.service`
+
+- [ ] **Step 1: Confirm the copied project directory exists**
+
+Run:
+
+```bash
+cd ~/service-image-reader && pwd && ls -la
+```
+
+Expected:
+- Directory exists
+- Repo files such as `requirements.txt`, `scripts/`, `deploy/`, and `models/` are present
+
+- [ ] **Step 2: Check Python, GPU, and user systemd availability**
+
+Run:
+
+```bash
+python3 --version
+nvidia-smi
+systemctl --user --version
+loginctl show-user "$USER" | rg Linger || true
+```
+
+Expected:
+- Python is available
+- NVIDIA GPU is visible
+- user-level systemd works
+- `Linger=yes` is preferred if the service must stay up after logout
+
+- [ ] **Step 3: Confirm the model directory exists**
+
+Run:
+
+```bash
+test -d ~/service-image-reader/models/3b && echo "model_present" || echo "model_missing"
+ls -lah ~/service-image-reader/models/3b | sed -n '1,20p'
+```
+
+Expected:
+- `model_present`
+- The directory contains model files that can be loaded by `transformers.from_pretrained()`
+
+- [ ] **Step 4: Stop immediately if the model is missing**
+
+If `model_missing`, stop and report to the human that the copied folder is incomplete and the service cannot start yet.
+
+## Chunk 2: Build A Clean Python Runtime
+
+### Task 2: Recreate the virtual environment
+
+**Files:**
+- Create: `~/service-image-reader/venv/`
+- Read: `~/service-image-reader/requirements.txt`
+
+- [ ] **Step 1: Remove any copied virtual environment**
+
+Run:
+
+```bash
+rm -rf ~/service-image-reader/venv
+```
+
+Expected:
+- No output
+- Old interpreter paths from the source machine are gone
+
+- [ ] **Step 2: Create a new virtual environment**
+
+Run:
+
+```bash
+cd ~/service-image-reader
+python3 -m venv venv
+venv/bin/python --version
+venv/bin/pip install --upgrade pip
+```
+
+Expected:
+- `venv/bin/python` exists
+- pip is upgraded successfully
+
+- [ ] **Step 3: Install PyTorch that matches the remote machine**
+
+Run:
+
+```bash
+nvidia-smi
+```
+
+Then choose the correct PyTorch wheel for the remote CUDA/driver combination. Example only, do not blindly copy unless it matches the machine:
+
+```bash
+cd ~/service-image-reader
+venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cu121
+```
+
+Expected:
+- `import torch` works inside the venv
+- `torch.cuda.is_available()` returns `True`
+
+- [ ] **Step 4: Install the remaining Python dependencies**
+
+Run:
+
+```bash
+cd ~/service-image-reader
+venv/bin/pip install -r requirements.txt
+```
+
+Expected:
+- Install completes without dependency conflicts that break runtime
+
+- [ ] **Step 5: Verify the Python runtime can import key modules**
+
+Run:
+
+```bash
+cd ~/service-image-reader
+PYTHONPATH=$HOME venv/bin/python - <<'PY'
+import torch
+import fastapi
+import uvicorn
+import transformers
+from image_read.api import create_app
+print("torch_cuda", torch.cuda.is_available())
+print("imports_ok")
+PY
+```
+
+Expected:
+- Prints `imports_ok`
+- `torch_cuda True` is strongly preferred; if `False`, stop and report
+
+### Task 3: Remove any copied queue database
+
+**Files:**
+- Delete if present: `~/service-image-reader/data/jobs.sqlite3`
+
+- [ ] **Step 1: Remove a copied database so the remote service starts with a clean queue**
+
+Run:
+
+```bash
+rm -f ~/service-image-reader/data/jobs.sqlite3
+```
+
+Expected:
+- No output
+- The service will recreate the database on first boot
+
+## Chunk 3: Create The Remote-Specific systemd Unit
+
+### Task 4: Write `image-reader-api.service`
+
+**Files:**
+- Create: `~/.config/systemd/user/image-reader-api.service`
+- Reference only: `~/service-image-reader/deploy/systemd/image-read-api.service`
+
+- [ ] **Step 1: Create the user systemd directory**
+
+Run:
+
+```bash
+mkdir -p ~/.config/systemd/user
+```
+
+Expected:
+- Directory exists
+
+- [ ] **Step 2: Write the remote-specific unit file**
+
+Create `~/.config/systemd/user/image-reader-api.service` with exactly this content:
+
+```ini
+[Unit]
+Description=Image Reader FastAPI Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/service-image-reader
+Environment=PYTHONPATH=%h
+Environment=PORT=55010
+ExecStart=%h/service-image-reader/venv/bin/python %h/service-image-reader/scripts/run_api.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+```
+
+Expected:
+- The unit exists at the exact path above
+- It does not reference `/home/xiaomu/image_read`
+- It does not use the old service name `image-read-api.service`
+
+- [ ] **Step 3: Review the final unit file before loading systemd**
+
+Run:
+
+```bash
+sed -n '1,200p' ~/.config/systemd/user/image-reader-api.service
+```
+
+Expected:
+- Service name, working directory, and port all match this plan
+
+## Chunk 4: Enable, Start, And Verify The Service
+
+### Task 5: Start the service and validate the API
+
+**Files:**
+- Read: `~/.config/systemd/user/image-reader-api.service`
+- Create on start: `~/service-image-reader/data/jobs.sqlite3`
+
+- [ ] **Step 1: Reload systemd and enable the service**
+
+Run:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable image-reader-api.service
+```
+
+Expected:
+- No errors from daemon reload
+- The unit is enabled successfully
+
+- [ ] **Step 2: Start the service**
+
+Run:
+
+```bash
+systemctl --user start image-reader-api.service
+```
+
+Expected:
+- Command exits successfully
+
+- [ ] **Step 3: Inspect current service status**
+
+Run:
+
+```bash
+systemctl --user status image-reader-api.service --no-pager
+```
+
+Expected:
+- `Active: active (running)`
+- `ExecStart` points into `~/service-image-reader`
+
+- [ ] **Step 4: Inspect recent logs**
+
+Run:
+
+```bash
+journalctl --user -u image-reader-api.service -n 100 --no-pager
+```
+
+Expected:
+- No import errors
+- No missing model path errors
+- No Python executable path errors
+
+- [ ] **Step 5: Verify local health check**
+
+Run:
+
+```bash
+curl http://127.0.0.1:55010/health
+```
+
+Expected:
+
+```json
+{"status":"ok"}
+```
+
+- [ ] **Step 6: Confirm the new database file was created**
+
+Run:
+
+```bash
+ls -lah ~/service-image-reader/data
+```
+
+Expected:
+- `jobs.sqlite3` exists
+
+- [ ] **Step 7: Optionally verify LAN reachability**
+
+Run:
+
+```bash
+hostname -I
+curl http://192.168.31.39:55010/health
+```
+
+Expected:
+- If the machine owns `192.168.31.39` and no firewall blocks the port, the same health JSON is returned
+
+## Chunk 5: Final Report Back To The Human
+
+### Task 6: Summarize the deployment results
+
+- [ ] **Step 1: Report the exact commands you ran that materially changed the machine**
+
+- [ ] **Step 2: Include the final content of `~/.config/systemd/user/image-reader-api.service`**
+
+- [ ] **Step 3: Include the outputs of**
+
+Run:
+
+```bash
+systemctl --user status image-reader-api.service --no-pager
+curl http://127.0.0.1:55010/health
+```
+
+- [ ] **Step 4: If any step failed, stop and describe the actual blocker precisely**
+
+Use exact error text and identify whether the blocker is:
+- missing model files
+- incompatible or missing PyTorch/CUDA
+- systemd user-session issues
+- firewall or LAN reachability
+- Python dependency failure
+

@@ -1,0 +1,580 @@
+[
+  {
+    "groupKey": "group:@sucai891:999827225|3304673|-1001596817548",
+    "channelId": "@sucai891",
+    "groupDate": 1774182934000,
+    "text": "#购物  #日常  #随拍",
+    "fileCount": 6,
+    "files": [
+      {
+        "id": "telegram:@sucai891:6796:0:AgADkCEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6796/0/sf-416741446b434541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6796%2F0%2Fsf-416741446b434541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6796%2F0%2Fsf-416741446b434541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6797:1:AgADkSEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6797/1/sf-416741446b534541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6797%2F1%2Fsf-416741446b534541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6797%2F1%2Fsf-416741446b534541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6798:2:AgADkiEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6798/2/sf-416741446b694541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6798%2F2%2Fsf-416741446b694541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6798%2F2%2Fsf-416741446b694541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6799:3:AQADWw5rG3PSuVV-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-sucai891/6799/3/sf-4151414457773572473350537556562d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6799%2F3%2Fsf-4151414457773572473350537556562d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@sucai891:6800:4:AgADlCEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6800/4/sf-416741446c434541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6800%2F4%2Fsf-416741446c434541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6800%2F4%2Fsf-416741446c434541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6801:5:AgADkyEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6801/5/sf-416741446b794541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6801%2F5%2Fsf-416741446b794541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6801%2F5%2Fsf-416741446b794541416e5053755655.poster.jpg"
+      }
+    ]
+  },
+  {
+    "groupKey": "group:@sucai891:1129634185|3304673|-1001596817548",
+    "channelId": "@sucai891",
+    "groupDate": 1774182950000,
+    "text": "#生活  #日常  #随拍",
+    "fileCount": 5,
+    "files": [
+      {
+        "id": "telegram:@sucai891:6802:0:AQADYg5rG3PSuVV-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-sucai891/6802/0/sf-4151414459673572473350537556562d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6802%2F0%2Fsf-4151414459673572473350537556562d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@sucai891:6803:1:AQADYQ5rG3PSuVV-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-sucai891/6803/1/sf-4151414459513572473350537556562d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6803%2F1%2Fsf-4151414459513572473350537556562d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@sucai891:6804:2:AQADYw5rG3PSuVV-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-sucai891/6804/2/sf-4151414459773572473350537556562d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6804%2F2%2Fsf-4151414459773572473350537556562d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@sucai891:6805:3:AQADZA5rG3PSuVV-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-sucai891/6805/3/sf-415141445a413572473350537556562d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6805%2F3%2Fsf-415141445a413572473350537556562d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@sucai891:6806:4:AQADZQ5rG3PSuVV-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-sucai891/6806/4/sf-415141445a513572473350537556562d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6806%2F4%2Fsf-415141445a513572473350537556562d.jpg",
+        "posterUrl": null
+      }
+    ]
+  },
+  {
+    "groupKey": "group:@sucai891:1441573825|3304673|-1001596817548",
+    "channelId": "@sucai891",
+    "groupDate": 1774182990000,
+    "text": "韩牛和凉拌生牛肉推荐，酱蟹，活章鱼，土豆脊骨汤，一般不推荐。 #韩国 #首尔 #明洞 #圣水洞 #韩餐",
+    "fileCount": 6,
+    "files": [
+      {
+        "id": "telegram:@sucai891:6807:0:AgADoSEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6807/0/sf-416741446f534541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6807%2F0%2Fsf-416741446f534541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6807%2F0%2Fsf-416741446f534541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6808:1:AgADoCEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6808/1/sf-416741446f434541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6808%2F1%2Fsf-416741446f434541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6808%2F1%2Fsf-416741446f434541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6809:2:AgADoiEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6809/2/sf-416741446f694541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6809%2F2%2Fsf-416741446f694541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6809%2F2%2Fsf-416741446f694541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6810:3:AgADoyEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6810/3/sf-416741446f794541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6810%2F3%2Fsf-416741446f794541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6810%2F3%2Fsf-416741446f794541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6811:4:AQADaA5rG3PSuVV-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-sucai891/6811/4/sf-4151414461413572473350537556562d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6811%2F4%2Fsf-4151414461413572473350537556562d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@sucai891:6812:5:AQADaQ5rG3PSuVV-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-sucai891/6812/5/sf-4151414461513572473350537556562d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6812%2F5%2Fsf-4151414461513572473350537556562d.jpg",
+        "posterUrl": null
+      }
+    ]
+  },
+  {
+    "groupKey": "group:@sucai891:1726331097|3304673|-1001596817548",
+    "channelId": "@sucai891",
+    "groupDate": 1774183025000,
+    "text": "红烧鸭子🦆冬笋炒肉🐖素炒苦麻🥬（有种淡淡的食物清甜）西梅🍈  #午餐 #家常菜",
+    "fileCount": 5,
+    "files": [
+      {
+        "id": "telegram:@sucai891:6813:0:AgADxiEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6813/0/sf-4167414478694541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6813%2F0%2Fsf-4167414478694541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6813%2F0%2Fsf-4167414478694541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6814:1:AgADxyEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6814/1/sf-4167414478794541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6814%2F1%2Fsf-4167414478794541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6814%2F1%2Fsf-4167414478794541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6815:2:AgADyiEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6815/2/sf-4167414479694541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6815%2F2%2Fsf-4167414479694541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6815%2F2%2Fsf-4167414479694541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6816:3:AgADyCEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6816/3/sf-4167414479434541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6816%2F3%2Fsf-4167414479434541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6816%2F3%2Fsf-4167414479434541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6817:4:AgADySEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6817/4/sf-4167414479534541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6817%2F4%2Fsf-4167414479534541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6817%2F4%2Fsf-4167414479534541416e5053755655.poster.jpg"
+      }
+    ]
+  },
+  {
+    "groupKey": "group:@sucai891:2140313345|3304673|-1001596817548",
+    "channelId": "@sucai891",
+    "groupDate": 1774183079000,
+    "text": "每天都纠结炒啥菜 #宅家 #做饭 #日常",
+    "fileCount": 9,
+    "files": [
+      {
+        "id": "telegram:@sucai891:6818:0:AgAD1CEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6818/0/sf-4167414431434541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6818%2F0%2Fsf-4167414431434541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6818%2F0%2Fsf-4167414431434541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6819:1:AgAD1iEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6819/1/sf-4167414431694541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6819%2F1%2Fsf-4167414431694541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6819%2F1%2Fsf-4167414431694541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6820:2:AgAD1SEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6820/2/sf-4167414431534541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6820%2F2%2Fsf-4167414431534541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6820%2F2%2Fsf-4167414431534541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6821:3:AgAD1yEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6821/3/sf-4167414431794541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6821%2F3%2Fsf-4167414431794541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6821%2F3%2Fsf-4167414431794541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6822:4:AgAD2CEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6822/4/sf-4167414432434541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6822%2F4%2Fsf-4167414432434541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6822%2F4%2Fsf-4167414432434541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6823:5:AgAD2iEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6823/5/sf-4167414432694541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6823%2F5%2Fsf-4167414432694541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6823%2F5%2Fsf-4167414432694541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6824:6:AgAD2SEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6824/6/sf-4167414432534541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6824%2F6%2Fsf-4167414432534541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6824%2F6%2Fsf-4167414432534541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6825:7:AgAD2yEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6825/7/sf-4167414432794541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6825%2F7%2Fsf-4167414432794541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6825%2F7%2Fsf-4167414432794541416e5053755655.poster.jpg"
+      },
+      {
+        "id": "telegram:@sucai891:6826:8:AgAD3CEAAnPSuVU",
+        "mediaKind": "video",
+        "mimeType": "video/mp4",
+        "r2Key": "telegram/h-sucai891/6826/8/sf-4167414433434541416e5053755655.mp4",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6826%2F8%2Fsf-4167414433434541416e5053755655.mp4",
+        "posterUrl": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F6826%2F8%2Fsf-4167414433434541416e5053755655.poster.jpg"
+      }
+    ]
+  },
+  {
+    "groupKey": "group:@goutuishenqi:923160404|3286277|-1002039896519",
+    "channelId": "@goutuishenqi",
+    "groupDate": 1764306651000,
+    "text": "#日常  #美国\n-------- 注意食品是否有日期\n订阅➡️签到奖励群 ⬅️\n订阅➡️话术AI问答 ⬅️\n素材投稿 @in001",
+    "fileCount": 9,
+    "files": [
+      {
+        "id": "telegram:@goutuishenqi:1289:0:AQADBwxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1289/0/sf-415141444277787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1289%2F0%2Fsf-415141444277787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1290:1:AQADCAxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1290/1/sf-415141444341787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1290%2F1%2Fsf-415141444341787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1291:2:AQADCQxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1291/2/sf-415141444351787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1291%2F2%2Fsf-415141444351787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1292:3:AQADCgxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1292/3/sf-415141444367787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1292%2F3%2Fsf-415141444367787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1293:4:AQADCwxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1293/4/sf-415141444377787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1293%2F4%2Fsf-415141444377787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1294:5:AQADDAxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1294/5/sf-415141444441787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1294%2F5%2Fsf-415141444441787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1295:6:AQADDgxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1295/6/sf-415141444467787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1295%2F6%2Fsf-415141444467787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1296:7:AQADDQxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1296/7/sf-415141444451787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1296%2F7%2Fsf-415141444451787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1297:8:AQADDwxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1297/8/sf-415141444477787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1297%2F8%2Fsf-415141444477787247354d735356462d.jpg",
+        "posterUrl": null
+      }
+    ]
+  },
+  {
+    "groupKey": "group:@goutuishenqi:-116491180|3286276|-1002039896519",
+    "channelId": "@goutuishenqi",
+    "groupDate": 1764306517000,
+    "text": "小区流浪猫 #日常\n--------\n订阅➡️签到奖励群 ⬅️\n订阅➡️话术AI问答 ⬅️\n素材投稿 @in001",
+    "fileCount": 4,
+    "files": [
+      {
+        "id": "telegram:@goutuishenqi:1285:0:AQADAgxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1285/0/sf-415141444167787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1285%2F0%2Fsf-415141444167787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1286:1:AQADAwxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1286/1/sf-415141444177787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1286%2F1%2Fsf-415141444177787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1287:2:AQADBAxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1287/2/sf-415141444241787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1287%2F2%2Fsf-415141444241787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1288:3:AQADBQxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1288/3/sf-415141444251787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1288%2F3%2Fsf-415141444251787247354d735356462d.jpg",
+        "posterUrl": null
+      }
+    ]
+  },
+  {
+    "groupKey": "group:@goutuishenqi:1632702524|3286277|-1002039896519",
+    "channelId": "@goutuishenqi",
+    "groupDate": 1764306737000,
+    "text": "#日常\n--------\n订阅➡️签到奖励群 ⬅️\n订阅➡️话术AI问答 ⬅️\n素材投稿 @in001",
+    "fileCount": 7,
+    "files": [
+      {
+        "id": "telegram:@goutuishenqi:1299:0:AQADEQxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1299/0/sf-415141444551787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1299%2F0%2Fsf-415141444551787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1300:1:AQADEgxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1300/1/sf-415141444567787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1300%2F1%2Fsf-415141444567787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1301:2:AQADEwxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1301/2/sf-415141444577787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1301%2F2%2Fsf-415141444577787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1302:3:AQADFAxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1302/3/sf-415141444641787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1302%2F3%2Fsf-415141444641787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1303:4:AQADFQxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1303/4/sf-415141444651787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1303%2F4%2Fsf-415141444651787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1304:5:AQADFwxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1304/5/sf-415141444677787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1304%2F5%2Fsf-415141444677787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1305:6:AQADFgxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1305/6/sf-415141444667787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1305%2F6%2Fsf-415141444667787247354d735356462d.jpg",
+        "posterUrl": null
+      }
+    ]
+  },
+  {
+    "groupKey": "group:@goutuishenqi:-1240200652|3286277|-1002039896519",
+    "channelId": "@goutuishenqi",
+    "groupDate": 1764306917000,
+    "text": "#美国 #洛杉矶 #美食 具体介绍评论区 图7店名han bat\n--------11.20号左右照片\n订阅➡️签到奖励群 ⬅️\n订阅➡️话术AI问答 ⬅️\n素材投稿 @in001",
+    "fileCount": 9,
+    "files": [
+      {
+        "id": "telegram:@goutuishenqi:1306:0:AQADGAxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1306/0/sf-415141444741787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1306%2F0%2Fsf-415141444741787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1307:1:AQADGQxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1307/1/sf-415141444751787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1307%2F1%2Fsf-415141444751787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1308:2:AQADGgxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1308/2/sf-415141444767787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1308%2F2%2Fsf-415141444767787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1309:3:AQADGwxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1309/3/sf-415141444777787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1309%2F3%2Fsf-415141444777787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1310:4:AQADHAxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1310/4/sf-415141444841787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1310%2F4%2Fsf-415141444841787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1311:5:AQADHQxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1311/5/sf-415141444851787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1311%2F5%2Fsf-415141444851787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1312:6:AQADHgxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1312/6/sf-415141444867787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1312%2F6%2Fsf-415141444867787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1313:7:AQADHwxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1313/7/sf-415141444877787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1313%2F7%2Fsf-415141444877787247354d735356462d.jpg",
+        "posterUrl": null
+      },
+      {
+        "id": "telegram:@goutuishenqi:1314:8:AQADIAxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1314/8/sf-415141444941787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1314%2F8%2Fsf-415141444941787247354d735356462d.jpg",
+        "posterUrl": null
+      }
+    ]
+  },
+  {
+    "groupKey": "message:@goutuishenqi:1315",
+    "channelId": "@goutuishenqi",
+    "groupDate": 1764307177000,
+    "text": "#日常  #美国 评论区分享美国生活感受可以借鉴\n-------- \n订阅➡️签到奖励群 ⬅️\n订阅➡️话术AI问答 ⬅️\n素材投稿 @in001",
+    "fileCount": 1,
+    "files": [
+      {
+        "id": "telegram:@goutuishenqi:1315:0:AQADIQxrG5MsSVF-",
+        "mediaKind": "photo",
+        "mimeType": "image/jpeg",
+        "r2Key": "telegram/h-goutuishenqi/1315/0/sf-415141444951787247354d735356462d.jpg",
+        "r2Url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-goutuishenqi%2F1315%2F0%2Fsf-415141444951787247354d735356462d.jpg",
+        "posterUrl": null
+      }
+    ]
+  }
+]

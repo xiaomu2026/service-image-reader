@@ -1,0 +1,21 @@
+{
+  "prompt": "请分析输入图片，并且只输出 JSON，不要输出额外解释。JSON 字段必须严格为 has_full_frontal_face, detailed_description, tags。\nhas_full_frontal_face 必须是布尔值，表示图片中是否存在完整正面人脸。detailed_description 必须是一个中文长段落字符串，尽量细致描述画面主体、人物、环境、构图、光线、色彩、氛围和可能场景。tags 必须是5个最相关的中文标签字符串数组。",
+  "cases": [
+    {
+      "id": "telegram-7155-1",
+      "image_url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F7155%2F1%2Fsf-4151414448513972477932644b565a2d.jpg"
+    },
+    {
+      "id": "telegram-7146-1",
+      "image_url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F7146%2F1%2Fsf-415141445f413572477932644b565a2d.jpg"
+    },
+    {
+      "id": "telegram-7123-3",
+      "image_url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F7123%2F3%2Fsf-415141444951357247385f4e47465a2d.jpg"
+    },
+    {
+      "id": "telegram-7137-2",
+      "image_url": "https://telegram-media-download-system.xiaomu2026-claude.workers.dev/api/media/file/telegram%2Fh-sucai891%2F7137%2F2%2Fsf-415141444e67357247385f4e47465a2d.jpg"
+    }
+  ]
+}

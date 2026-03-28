@@ -1,0 +1,16 @@
+[Unit]
+Description=Image Read FastAPI Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/xiaomu/image_read
+Environment=PYTHONPATH=/home/xiaomu
+Environment=PORT=18000
+ExecStart=/home/xiaomu/image_read/venv/bin/python /home/xiaomu/image_read/scripts/run_api.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
