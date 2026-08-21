@@ -7,7 +7,7 @@ Wants=network-online.target
 Type=simple
 WorkingDirectory=%h/service-image-reader
 EnvironmentFile=-%h/service-image-reader/local.env
-Environment=PYTHONPATH=%h
+Environment=PYTHONPATH=%h/service-image-reader
 Environment=PORT=55010
 ExecStart=%h/service-image-reader/venv/bin/python %h/service-image-reader/scripts/run_api.py
 Restart=always

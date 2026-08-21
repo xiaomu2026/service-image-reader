@@ -1,5 +1,7 @@
+import tempfile
 import unittest
 from io import BytesIO
+from pathlib import Path
 from unittest.mock import patch
 
 from PIL import Image
@@ -131,6 +133,18 @@ class SampleImageAnalyzerTests(unittest.TestCase):
             image = download_image("https://example.com/small.jpg")
 
         self.assertEqual(image.size, (480, 640))
+
+    def test_download_image_loads_local_file_url_and_downscales(self):
+        large_image_bytes = build_image_bytes((2560, 1920))
+        with tempfile.TemporaryDirectory() as temp_dir:
+            image_path = Path(temp_dir) / "large.jpg"
+            image_path.write_bytes(large_image_bytes)
+
+            with patch("image_read.sample_image_analyzer.requests.get") as get_mock:
+                image = download_image(image_path.as_uri())
+
+        self.assertEqual(image.size, (640, 480))
+        get_mock.assert_not_called()
 
     def test_resize_image_for_inference_does_not_upscale_smaller_images(self):
         image = Image.new("RGB", (270, 360), color="white")

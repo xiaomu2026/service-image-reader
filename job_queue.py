@@ -4,9 +4,16 @@ import time
 import uuid
 from pathlib import Path
 from typing import Any, Callable
+from urllib.parse import unquote, urlparse
 
 
 COMPLETED_STATUSES = ("succeeded", "failed")
+
+
+def _upload_path_from_job_url(image_url: str) -> Path | None:
+    if not image_url.startswith("file://"):
+        return None
+    return Path(unquote(urlparse(image_url).path))
 
 
 class JobQueue:
@@ -121,6 +128,15 @@ class JobQueue:
     def delete_completed_jobs_older_than(self, max_age_seconds: float) -> int:
         cutoff = self._now_fn() - max_age_seconds
         with self._connect() as conn:
+            upload_rows = conn.execute(
+                f"""
+                SELECT image_url FROM jobs
+                WHERE status IN ({",".join("?" for _ in COMPLETED_STATUSES)})
+                  AND created_at < ?
+                  AND image_url LIKE 'file://%'
+                """,
+                (*COMPLETED_STATUSES, cutoff),
+            ).fetchall()
             cursor = conn.execute(
                 f"""
                 DELETE FROM jobs
@@ -130,6 +146,15 @@ class JobQueue:
                 (*COMPLETED_STATUSES, cutoff),
             )
             conn.commit()
+
+        for row in upload_rows:
+            upload_path = _upload_path_from_job_url(str(row["image_url"]))
+            if upload_path is None:
+                continue
+            try:
+                upload_path.unlink(missing_ok=True)
+            except OSError:
+                pass
         return int(cursor.rowcount or 0)
 
     def process_next_job(self) -> str | None:
@@ -230,6 +255,9 @@ class JobWorker:
                 next_cleanup_at = now + self.cleanup_interval_seconds
             processed = self.queue.process_next_job()
             if processed is None:
+                maybe_cleanup_worker = getattr(self.queue.analyzer, "maybe_cleanup_worker", None)
+                if callable(maybe_cleanup_worker):
+                    maybe_cleanup_worker()
                 maybe_unload_idle_model = getattr(self.queue.analyzer, "maybe_unload_idle_model", None)
                 if callable(maybe_unload_idle_model):
                     maybe_unload_idle_model()

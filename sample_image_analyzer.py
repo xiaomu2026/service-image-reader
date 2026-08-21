@@ -13,6 +13,7 @@ import requests
 import torch
 from PIL import Image
 from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+from urllib.parse import unquote, urlparse
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -95,13 +96,16 @@ def resize_image_for_inference(image: Image.Image, max_edge: int = DEFAULT_MAX_I
 
 
 def download_image(image_url: str, timeout: int = 60) -> Image.Image:
-    response = requests.get(
-        image_url,
-        timeout=timeout,
-        headers={"User-Agent": "Mozilla/5.0"},
-    )
-    response.raise_for_status()
-    image = Image.open(BytesIO(response.content))
+    if urlparse(image_url).scheme == "file":
+        image = Image.open(Path(unquote(urlparse(image_url).path)))
+    else:
+        response = requests.get(
+            image_url,
+            timeout=timeout,
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        response.raise_for_status()
+        image = Image.open(BytesIO(response.content))
     return resize_image_for_inference(image.convert("RGB"))
 
 

@@ -14,7 +14,7 @@ class SystemdUnitTests(unittest.TestCase):
         self.assertIn("Description=Image Reader FastAPI Service", content)
         self.assertIn("WorkingDirectory=%h/service-image-reader", content)
         self.assertIn("EnvironmentFile=-%h/service-image-reader/local.env", content)
-        self.assertIn("Environment=PYTHONPATH=%h", content)
+        self.assertIn("Environment=PYTHONPATH=%h/service-image-reader", content)
         self.assertIn("Environment=PORT=55010", content)
         self.assertIn(
             "ExecStart=%h/service-image-reader/venv/bin/python %h/service-image-reader/scripts/run_api.py",

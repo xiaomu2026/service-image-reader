@@ -20,11 +20,13 @@
 
 ## 运行机制
 
+- 主进程只负责 FastAPI、SQLite 队列和调度线程
+- GPU 推理由按需拉起的独立子进程执行
 - 单 worker 串行处理队列
 - 队列任务状态：`queued` / `processing` / `succeeded` / `failed`
 - 成功结果保存在 `job.result_text`
 - 失败信息保存在 `job.error`
-- 模型空闲 `30` 秒后自动卸载 GPU
+- GPU 子进程空闲 `10` 秒后自动退出并释放显存
 - 已完成任务在创建 `24` 小时后删除
 - worker 每 `3` 小时执行一次已完成任务清理
 
@@ -57,6 +59,32 @@
   "status": "queued"
 }
 ```
+
+### `POST /jobs/upload`
+
+直接上传图片文件创建任务（multipart/form-data），适用于调用方本地已有图片文件、无需先传到对象存储的场景：
+
+```bash
+curl -X POST http://localhost:8000/jobs/upload \
+  -F "file=@/path/to/image.jpg" \
+  -F "prompt=请描述这张图片，并只输出 JSON。"
+```
+
+返回与 `POST /jobs` 一致：
+
+```json
+{
+  "job_id": "xxxxxxxx",
+  "status": "queued"
+}
+```
+
+行为说明：
+
+- 上传的文件保存在 `data/uploads/`，任务记录中的 `image_url` 为 `file://` 本地路径
+- 上传时即校验：字节流必须是可解码的图片（否则 `400 invalid_image`），大小不超过 20 MB（可用环境变量 `IMAGE_READ_MAX_UPLOAD_BYTES` 调整，超限返回 `413 image_too_large`）
+- 任务完成后随 24 小时任务清理策略一起删除对应上传文件
+- `POST /jobs` 的 `image_url` 仍只允许 http/https，无法注入 `file://` 读取服务器本地文件
 
 ### `GET /jobs/{job_id}`
 
@@ -94,6 +122,24 @@
 }
 ```
 
+### `GET /worker`
+
+返回当前 GPU 子进程状态：
+
+```json
+{
+  "worker": {
+    "mode": "subprocess",
+    "running": true,
+    "pid": 123456,
+    "idle_timeout_seconds": 10.0,
+    "response_timeout_seconds": 900.0,
+    "start_method": "spawn",
+    "model_path": "/home/xiaomu/service-image-reader/models/3b"
+  }
+}
+```
+
 ### `GET /doc`
 
 返回服务接口说明和调用示例。
@@ -106,7 +152,7 @@ python3 -m venv venv
 venv/bin/pip install --upgrade pip
 venv/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
 venv/bin/pip install -r requirements.txt
-PYTHONPATH=/home/xiaomu venv/bin/python scripts/run_api.py
+PYTHONPATH=/home/xiaomu/service-image-reader venv/bin/python scripts/run_api.py
 ```
 
 本地健康检查：
@@ -187,6 +233,7 @@ Linger=yes
 `local.env` 至少应包含：
 
 ```bash
+IMAGE_READ_WORKER_IDLE_SECONDS=10
 CLOUDFLARE_TUNNEL_TOKEN=<token>
 CLOUDFLARE_PUBLIC_HOSTNAME=service-image-reader.kukukala.com
 ```
@@ -196,7 +243,7 @@ CLOUDFLARE_PUBLIC_HOSTNAME=service-image-reader.kukukala.com
 单元测试：
 
 ```bash
-PYTHONPATH=/home/xiaomu venv/bin/python -m unittest discover -s tests -v
+PYTHONPATH=/home/xiaomu/service-image-reader venv/bin/python -m unittest discover -s tests -v
 ```
 
 批量队列基准：

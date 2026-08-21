@@ -37,7 +37,7 @@ def get_service_pid(service_name: str) -> int:
     return int(run(["systemctl", "--user", "show", "-p", "MainPID", "--value", service_name]))
 
 
-def get_gpu_mem_for_pid(pid: int) -> int:
+def get_gpu_mem_by_pid() -> dict[int, int]:
     try:
         output = run(
             [
@@ -47,19 +47,52 @@ def get_gpu_mem_for_pid(pid: int) -> int:
             ]
         )
     except subprocess.CalledProcessError:
-        return 0
+        return {}
 
     if not output:
-        return 0
+        return {}
 
+    values: dict[int, int] = {}
     for line in output.splitlines():
         parts = [part.strip() for part in line.split(",")]
-        if len(parts) >= 2 and parts[0].isdigit() and int(parts[0]) == pid:
+        if len(parts) >= 2 and parts[0].isdigit():
             try:
-                return int(parts[1])
+                values[int(parts[0])] = int(parts[1])
             except ValueError:
-                return 0
-    return 0
+                continue
+    return values
+
+
+def get_gpu_mem_for_pid(pid: int) -> int:
+    return get_gpu_mem_by_pid().get(pid, 0)
+
+
+def list_descendant_pids(root_pid: int) -> list[int]:
+    try:
+        output = run(["ps", "-eo", "pid=,ppid="])
+    except subprocess.CalledProcessError:
+        return []
+
+    children_by_parent: dict[int, list[int]] = {}
+    for line in output.splitlines():
+        parts = line.split()
+        if len(parts) != 2:
+            continue
+        pid_text, ppid_text = parts
+        if not pid_text.isdigit() or not ppid_text.isdigit():
+            continue
+        pid = int(pid_text)
+        ppid = int(ppid_text)
+        children_by_parent.setdefault(ppid, []).append(pid)
+
+    descendants: list[int] = []
+    stack = list(children_by_parent.get(root_pid, []))
+    while stack:
+        pid = stack.pop()
+        descendants.append(pid)
+        stack.extend(children_by_parent.get(pid, []))
+    descendants.sort()
+    return descendants
 
 
 def get_rss_kb_for_pid(pid: int) -> int:
@@ -124,6 +157,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Benchmark the image reader job queue with multiple images.")
     parser.add_argument("--base-url", default="http://127.0.0.1:55010")
     parser.add_argument("--service-name", default="image-reader-api.service")
+    parser.add_argument("--main-pid", type=int, default=None)
     parser.add_argument("--cases-file", type=Path, default=DEFAULT_CASES_PATH)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--poll-interval", type=float, default=0.5)
@@ -139,18 +173,29 @@ def main() -> None:
     prompt, cases = load_cases(args.cases_file)
     wait_for_health(args.base_url, args.health_timeout)
 
-    pid = get_service_pid(args.service_name)
+    pid = args.main_pid or get_service_pid(args.service_name)
     start = time.monotonic()
     samples: list[dict[str, float | int]] = []
     stop_event = threading.Event()
 
     def sampler() -> None:
         while not stop_event.is_set():
+            descendant_pids = list_descendant_pids(pid)
+            gpu_mem_by_pid = get_gpu_mem_by_pid()
+            worker_gpu_mb = sum(gpu_mem_by_pid.get(child_pid, 0) for child_pid in descendant_pids)
             samples.append(
                 {
                     "t": round(time.monotonic() - start, 3),
-                    "gpu_mb": get_gpu_mem_for_pid(pid),
-                    "rss_kb": get_rss_kb_for_pid(pid),
+                    "main_pid": pid,
+                    "worker_pids": descendant_pids,
+                    "main_gpu_mb": gpu_mem_by_pid.get(pid, 0),
+                    "worker_gpu_mb": worker_gpu_mb,
+                    "total_gpu_mb": gpu_mem_by_pid.get(pid, 0) + worker_gpu_mb,
+                    "main_rss_kb": get_rss_kb_for_pid(pid),
+                    "worker_rss_kb": sum(get_rss_kb_for_pid(child_pid) for child_pid in descendant_pids),
+                    "gpu_owner_pids": sorted(
+                        current_pid for current_pid in [pid, *descendant_pids] if gpu_mem_by_pid.get(current_pid, 0) > 0
+                    ),
                 }
             )
             time.sleep(args.sample_interval)
@@ -158,8 +203,14 @@ def main() -> None:
     sampler_thread = threading.Thread(target=sampler, name="queue-benchmark-sampler", daemon=True)
     sampler_thread.start()
 
-    baseline_gpu_mb = get_gpu_mem_for_pid(pid)
-    baseline_rss_kb = get_rss_kb_for_pid(pid)
+    baseline_gpu_mem_by_pid = get_gpu_mem_by_pid()
+    baseline_descendant_pids = list_descendant_pids(pid)
+    baseline_main_gpu_mb = baseline_gpu_mem_by_pid.get(pid, 0)
+    baseline_worker_gpu_mb = sum(
+        baseline_gpu_mem_by_pid.get(child_pid, 0) for child_pid in baseline_descendant_pids
+    )
+    baseline_main_rss_kb = get_rss_kb_for_pid(pid)
+    baseline_worker_rss_kb = sum(get_rss_kb_for_pid(child_pid) for child_pid in baseline_descendant_pids)
 
     records: list[dict[str, object]] = []
     pending_job_ids: set[str] = set()
@@ -221,8 +272,11 @@ def main() -> None:
     stop_event.set()
     sampler_thread.join(timeout=2)
 
-    peak_gpu_mb = max(int(sample["gpu_mb"]) for sample in samples)
-    peak_rss_kb = max(int(sample["rss_kb"]) for sample in samples)
+    peak_main_gpu_mb = max(int(sample["main_gpu_mb"]) for sample in samples)
+    peak_worker_gpu_mb = max(int(sample["worker_gpu_mb"]) for sample in samples)
+    peak_total_gpu_mb = max(int(sample["total_gpu_mb"]) for sample in samples)
+    peak_main_rss_kb = max(int(sample["main_rss_kb"]) for sample in samples)
+    peak_worker_rss_kb = max(int(sample["worker_rss_kb"]) for sample in samples)
 
     for record in records:
         accepted_at = float(record["accepted_at"])
@@ -236,18 +290,33 @@ def main() -> None:
         )
         record["total_seconds"] = None if completed_at is None else round(float(completed_at) - accepted_at, 3)
         if completed_at is not None:
-            record["gpu_peak_mb_during_job"] = max_in_window(samples, accepted_at, float(completed_at), "gpu_mb")
-            record["rss_peak_mb_during_job"] = round(
-                max_in_window(samples, accepted_at, float(completed_at), "rss_kb") / 1024,
+            record["main_gpu_peak_mb_during_job"] = max_in_window(
+                samples, accepted_at, float(completed_at), "main_gpu_mb"
+            )
+            record["worker_gpu_peak_mb_during_job"] = max_in_window(
+                samples, accepted_at, float(completed_at), "worker_gpu_mb"
+            )
+            record["total_gpu_peak_mb_during_job"] = max_in_window(
+                samples, accepted_at, float(completed_at), "total_gpu_mb"
+            )
+            record["main_rss_peak_mb_during_job"] = round(
+                max_in_window(samples, accepted_at, float(completed_at), "main_rss_kb") / 1024,
+                1,
+            )
+            record["worker_rss_peak_mb_during_job"] = round(
+                max_in_window(samples, accepted_at, float(completed_at), "worker_rss_kb") / 1024,
                 1,
             )
         else:
-            record["gpu_peak_mb_during_job"] = 0
-            record["rss_peak_mb_during_job"] = 0.0
+            record["main_gpu_peak_mb_during_job"] = 0
+            record["worker_gpu_peak_mb_during_job"] = 0
+            record["total_gpu_peak_mb_during_job"] = 0
+            record["main_rss_peak_mb_during_job"] = 0.0
+            record["worker_rss_peak_mb_during_job"] = 0.0
 
     release_sample = None
     for sample in samples:
-        if sample["t"] >= last_completed_at + 25 and int(sample["gpu_mb"]) <= args.release_threshold_mb:
+        if sample["t"] >= last_completed_at + 8 and int(sample["worker_gpu_mb"]) <= args.release_threshold_mb:
             release_sample = sample
             break
 
@@ -257,19 +326,30 @@ def main() -> None:
 
     summary = {
         "service_name": args.service_name,
-        "pid": pid,
+        "main_pid": pid,
         "cases_file": str(args.cases_file),
         "case_count": len(cases),
-        "baseline_gpu_mb": baseline_gpu_mb,
-        "baseline_rss_mb": round(baseline_rss_kb / 1024, 1),
-        "peak_gpu_mb": peak_gpu_mb,
-        "peak_rss_mb": round(peak_rss_kb / 1024, 1),
-        "idle_gpu_30s_mb": None if sample_30 is None else int(sample_30["gpu_mb"]),
-        "idle_rss_30s_mb": None if sample_30 is None else round(int(sample_30["rss_kb"]) / 1024, 1),
-        "idle_gpu_35s_mb": None if sample_35 is None else int(sample_35["gpu_mb"]),
-        "idle_rss_35s_mb": None if sample_35 is None else round(int(sample_35["rss_kb"]) / 1024, 1),
-        "idle_gpu_60s_mb": None if sample_60 is None else int(sample_60["gpu_mb"]),
-        "idle_rss_60s_mb": None if sample_60 is None else round(int(sample_60["rss_kb"]) / 1024, 1),
+        "baseline_main_gpu_mb": baseline_main_gpu_mb,
+        "baseline_worker_gpu_mb": baseline_worker_gpu_mb,
+        "baseline_main_rss_mb": round(baseline_main_rss_kb / 1024, 1),
+        "baseline_worker_rss_mb": round(baseline_worker_rss_kb / 1024, 1),
+        "peak_main_gpu_mb": peak_main_gpu_mb,
+        "peak_worker_gpu_mb": peak_worker_gpu_mb,
+        "peak_total_gpu_mb": peak_total_gpu_mb,
+        "peak_main_rss_mb": round(peak_main_rss_kb / 1024, 1),
+        "peak_worker_rss_mb": round(peak_worker_rss_kb / 1024, 1),
+        "idle_main_gpu_30s_mb": None if sample_30 is None else int(sample_30["main_gpu_mb"]),
+        "idle_worker_gpu_30s_mb": None if sample_30 is None else int(sample_30["worker_gpu_mb"]),
+        "idle_main_rss_30s_mb": None if sample_30 is None else round(int(sample_30["main_rss_kb"]) / 1024, 1),
+        "idle_worker_rss_30s_mb": None if sample_30 is None else round(int(sample_30["worker_rss_kb"]) / 1024, 1),
+        "idle_main_gpu_35s_mb": None if sample_35 is None else int(sample_35["main_gpu_mb"]),
+        "idle_worker_gpu_35s_mb": None if sample_35 is None else int(sample_35["worker_gpu_mb"]),
+        "idle_main_rss_35s_mb": None if sample_35 is None else round(int(sample_35["main_rss_kb"]) / 1024, 1),
+        "idle_worker_rss_35s_mb": None if sample_35 is None else round(int(sample_35["worker_rss_kb"]) / 1024, 1),
+        "idle_main_gpu_60s_mb": None if sample_60 is None else int(sample_60["main_gpu_mb"]),
+        "idle_worker_gpu_60s_mb": None if sample_60 is None else int(sample_60["worker_gpu_mb"]),
+        "idle_main_rss_60s_mb": None if sample_60 is None else round(int(sample_60["main_rss_kb"]) / 1024, 1),
+        "idle_worker_rss_60s_mb": None if sample_60 is None else round(int(sample_60["worker_rss_kb"]) / 1024, 1),
         "gpu_released_after_last_completion_seconds": (
             None if release_sample is None else round(float(release_sample["t"]) - last_completed_at, 3)
         ),

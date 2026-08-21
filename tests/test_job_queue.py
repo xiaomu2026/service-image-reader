@@ -166,6 +166,38 @@ class JobQueueTests(unittest.TestCase):
         self.assertIsNotNone(queue.get_job(old_queued))
         self.assertIsNotNone(queue.get_job(fresh_success))
 
+    def test_delete_completed_jobs_older_than_removes_uploaded_files(self):
+        clock = FakeClock(now=1_000_000.0)
+        analyzer = FakeAnalyzer()
+        queue = JobQueue(self.db_path, analyzer=analyzer, now_fn=clock.time)
+
+        uploads_dir = self.db_path.parent / "uploads"
+        uploads_dir.mkdir(parents=True)
+        old_upload = uploads_dir / "old.jpg"
+        old_upload.write_bytes(b"old-image-bytes")
+        fresh_upload = uploads_dir / "fresh.jpg"
+        fresh_upload.write_bytes(b"fresh-image-bytes")
+
+        old_success = queue.enqueue(old_upload.resolve().as_uri(), "prompt")
+        fresh_success = queue.enqueue(fresh_upload.resolve().as_uri(), "prompt")
+
+        with queue._connect() as conn:
+            conn.execute(
+                "UPDATE jobs SET status = 'succeeded', result_text = 'ok', created_at = ?, updated_at = ? WHERE id = ?",
+                (clock.time() - 90_000, clock.time() - 90_000, old_success),
+            )
+            conn.execute(
+                "UPDATE jobs SET status = 'succeeded', result_text = 'ok', created_at = ?, updated_at = ? WHERE id = ?",
+                (clock.time() - 60, clock.time() - 60, fresh_success),
+            )
+            conn.commit()
+
+        deleted = queue.delete_completed_jobs_older_than(24 * 60 * 60)
+
+        self.assertEqual(deleted, 1)
+        self.assertFalse(old_upload.exists())
+        self.assertTrue(fresh_upload.exists())
+
     def test_worker_checks_idle_unload_while_queue_is_empty(self):
         analyzer = FakeAnalyzer()
         queue = JobQueue(self.db_path, analyzer=analyzer)

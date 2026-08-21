@@ -12,6 +12,7 @@ models/
 local.env
 
 *.sqlite3
+data/uploads/
 outputs/
 perf.data
 
