@@ -4,9 +4,11 @@
 
 服务只做三件事：
 
-- 下载图片并把最长边压到 `640`
+- 下载图片（仅在最长边超过 `2560` 时降采样，截图按原始分辨率推理）
 - 按调用方传入的 `prompt` 执行模型推理
 - 把模型原始输出文本返回给调用方
+
+当前模型：`Qwen3-VL-4B-Instruct`，GPU 上以 NF4 4-bit 量化加载（约 4GB 显存），支持原生分辨率截图小字识别。
 
 服务本身不校验输出是不是 JSON，也不强制任何字段结构。调用方如果要求模型输出 JSON，需要自己在上层验证。
 
@@ -83,7 +85,7 @@ curl -X POST http://localhost:8000/jobs/upload \
 
 - 上传的文件保存在 `data/uploads/`，任务记录中的 `image_url` 为 `file://` 本地路径
 - 上传时即校验：字节流必须是可解码的图片（否则 `400 invalid_image`），大小不超过 20 MB（可用环境变量 `IMAGE_READ_MAX_UPLOAD_BYTES` 调整，超限返回 `413 image_too_large`）
-- 任务完成后随 24 小时任务清理策略一起删除对应上传文件
+- 任务完成（成功或失败）后立即删除对应上传文件，不占用磁盘
 - `POST /jobs` 的 `image_url` 仍只允许 http/https，无法注入 `file://` 读取服务器本地文件
 
 ### `GET /jobs/{job_id}`
@@ -135,7 +137,7 @@ curl -X POST http://localhost:8000/jobs/upload \
     "idle_timeout_seconds": 10.0,
     "response_timeout_seconds": 900.0,
     "start_method": "spawn",
-    "model_path": "/home/xiaomu/service-image-reader/models/3b"
+    "model_path": "/home/xiaomu/service-image-reader/models/qwen3-vl-4b"
   }
 }
 ```

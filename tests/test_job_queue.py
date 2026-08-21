@@ -21,6 +21,12 @@ class FakeAnalyzer:
         return False
 
 
+class FailingAnalyzer(FakeAnalyzer):
+    def analyze(self, image_url: str, prompt: str):
+        self.calls.append((image_url, prompt))
+        raise RuntimeError("inference failed")
+
+
 class FakeWorkerQueue:
     def __init__(self):
         self.analyzer = FakeAnalyzer()
@@ -72,6 +78,38 @@ class JobQueueTests(unittest.TestCase):
         self.assertEqual(done["status"], "succeeded")
         self.assertEqual(done["result_text"], "raw model output")
         self.assertEqual(analyzer.calls, [("https://example.com/1.jpg", "prompt-1")])
+
+    def test_process_next_job_deletes_upload_file_after_success(self):
+        analyzer = FakeAnalyzer()
+        queue = JobQueue(self.db_path, analyzer=analyzer)
+        uploads_dir = self.db_path.parent / "uploads"
+        uploads_dir.mkdir(parents=True)
+        upload = uploads_dir / "upload.jpg"
+        upload.write_bytes(b"image-bytes")
+
+        job_id = queue.enqueue(upload.resolve().as_uri(), "prompt")
+        processed = queue.process_next_job()
+
+        self.assertEqual(processed, job_id)
+        self.assertEqual(queue.get_job(job_id)["status"], "succeeded")
+        self.assertFalse(upload.exists())
+
+    def test_process_next_job_deletes_upload_file_after_failure(self):
+        analyzer = FailingAnalyzer()
+        queue = JobQueue(self.db_path, analyzer=analyzer)
+        uploads_dir = self.db_path.parent / "uploads"
+        uploads_dir.mkdir(parents=True)
+        upload = uploads_dir / "upload.jpg"
+        upload.write_bytes(b"image-bytes")
+
+        job_id = queue.enqueue(upload.resolve().as_uri(), "prompt")
+        processed = queue.process_next_job()
+
+        self.assertEqual(processed, job_id)
+        job = queue.get_job(job_id)
+        self.assertEqual(job["status"], "failed")
+        self.assertIn("inference failed", job["error"])
+        self.assertFalse(upload.exists())
 
     def test_process_next_job_keeps_fifo_order(self):
         analyzer = FakeAnalyzer()

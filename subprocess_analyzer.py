@@ -8,10 +8,13 @@ from typing import Any, Callable
 
 
 ROOT_DIR = Path(__file__).resolve().parent
+# Keep this fallback in sync with sample_image_analyzer.DEFAULT_MODEL_PATH;
+# this module must not import it directly because it stays torch-free for the
+# main API process.
 DEFAULT_MODEL_PATH = Path(
     os.getenv("IMAGE_READ_MODEL_PATH")
     or os.getenv("VIDEO_READ_MODEL_PATH")
-    or (ROOT_DIR / "models" / "3b")
+    or (ROOT_DIR / "models" / "qwen3-vl-4b")
 )
 DEFAULT_WORKER_IDLE_SECONDS = float(os.getenv("IMAGE_READ_WORKER_IDLE_SECONDS", "10"))
 DEFAULT_RESPONSE_TIMEOUT_SECONDS = float(os.getenv("IMAGE_READ_WORKER_RESPONSE_TIMEOUT_SECONDS", "900"))

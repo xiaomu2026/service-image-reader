@@ -112,8 +112,8 @@ class SampleImageAnalyzerTests(unittest.TestCase):
             ],
         )
 
-    def test_download_image_downscales_large_images_before_returning(self):
-        large_image_bytes = build_image_bytes((2560, 1920))
+    def test_download_image_downscales_only_oversized_images(self):
+        large_image_bytes = build_image_bytes((3840, 2880))
 
         with patch(
             "image_read.sample_image_analyzer.requests.get",
@@ -121,7 +121,18 @@ class SampleImageAnalyzerTests(unittest.TestCase):
         ):
             image = download_image("https://example.com/large.jpg")
 
-        self.assertEqual(image.size, (640, 480))
+        self.assertEqual(image.size, (2560, 1920))
+
+    def test_download_image_keeps_native_screenshot_resolution(self):
+        screenshot_bytes = build_image_bytes((2560, 1440))
+
+        with patch(
+            "image_read.sample_image_analyzer.requests.get",
+            return_value=FakeResponse(screenshot_bytes),
+        ):
+            image = download_image("https://example.com/screenshot.png")
+
+        self.assertEqual(image.size, (2560, 1440))
 
     def test_download_image_keeps_smaller_images_unchanged(self):
         small_image_bytes = build_image_bytes((480, 640))
@@ -135,7 +146,7 @@ class SampleImageAnalyzerTests(unittest.TestCase):
         self.assertEqual(image.size, (480, 640))
 
     def test_download_image_loads_local_file_url_and_downscales(self):
-        large_image_bytes = build_image_bytes((2560, 1920))
+        large_image_bytes = build_image_bytes((3840, 2880))
         with tempfile.TemporaryDirectory() as temp_dir:
             image_path = Path(temp_dir) / "large.jpg"
             image_path.write_bytes(large_image_bytes)
@@ -143,7 +154,7 @@ class SampleImageAnalyzerTests(unittest.TestCase):
             with patch("image_read.sample_image_analyzer.requests.get") as get_mock:
                 image = download_image(image_path.as_uri())
 
-        self.assertEqual(image.size, (640, 480))
+        self.assertEqual(image.size, (2560, 1920))
         get_mock.assert_not_called()
 
     def test_resize_image_for_inference_does_not_upscale_smaller_images(self):

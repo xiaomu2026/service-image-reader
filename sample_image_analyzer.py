@@ -12,7 +12,7 @@ from typing import Any
 import requests
 import torch
 from PIL import Image
-from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
+from transformers import AutoProcessor, BitsAndBytesConfig, Qwen3VLForConditionalGeneration
 from urllib.parse import unquote, urlparse
 
 
@@ -20,11 +20,11 @@ ROOT_DIR = Path(__file__).resolve().parent
 DEFAULT_MODEL_PATH = Path(
     os.getenv("IMAGE_READ_MODEL_PATH")
     or os.getenv("VIDEO_READ_MODEL_PATH")
-    or (ROOT_DIR / "models" / "3b")
+    or (ROOT_DIR / "models" / "qwen3-vl-4b")
 )
 DEFAULT_SAMPLE_FILE = ROOT_DIR / "sample_image.txt"
 DEFAULT_OUTPUT_DIR = ROOT_DIR / "outputs"
-DEFAULT_MAX_IMAGE_EDGE = 640
+DEFAULT_MAX_IMAGE_EDGE = int(os.getenv("IMAGE_READ_MAX_IMAGE_EDGE") or "2560")
 
 
 def load_prompt(prompt_path: Path) -> str:
@@ -109,14 +109,28 @@ def download_image(image_url: str, timeout: int = 60) -> Image.Image:
     return resize_image_for_inference(image.convert("RGB"))
 
 
-def load_model(model_path: Path) -> tuple[Qwen2_5_VLForConditionalGeneration, AutoProcessor]:
+def load_model(model_path: Path) -> tuple[Qwen3VLForConditionalGeneration, AutoProcessor]:
     torch_dtype = torch.float16 if torch.cuda.is_available() else torch.float32
-    model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+    cuda_available = torch.cuda.is_available()
+    # device_map={"": 0} is required for quantized loading on transformers 5.x:
+    # "auto" plans placements by quantized size but materializes weights at full
+    # precision, which OOMs on an 8GB GPU.
+    model = Qwen3VLForConditionalGeneration.from_pretrained(
         str(model_path),
         torch_dtype=torch_dtype,
-        device_map="auto",
+        device_map={"": 0} if cuda_available else "auto",
+        quantization_config=(
+            BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=torch_dtype,
+            )
+            if cuda_available
+            else None
+        ),
     )
-    processor = AutoProcessor.from_pretrained(str(model_path), use_fast=False)
+    processor = AutoProcessor.from_pretrained(str(model_path))
     if hasattr(model, "generation_config"):
         model.generation_config.do_sample = False
         if hasattr(model.generation_config, "temperature"):
@@ -133,7 +147,7 @@ def _cleanup_inference_state(state: dict[str, Any]) -> None:
 
 
 def run_inference(
-    model: Qwen2_5_VLForConditionalGeneration,
+    model: Qwen3VLForConditionalGeneration,
     processor: AutoProcessor,
     image: Image.Image,
     prompt: str,
@@ -221,7 +235,7 @@ def analyze_samples(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Analyze sample_image.txt media with Qwen2.5-VL-3B and a structured prompt."
+        description="Analyze sample_image.txt media with Qwen3-VL-4B and a structured prompt."
     )
     parser.add_argument("--model-path", type=Path, default=DEFAULT_MODEL_PATH)
     parser.add_argument("--sample-file", type=Path, default=DEFAULT_SAMPLE_FILE)

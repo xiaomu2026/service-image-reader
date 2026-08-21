@@ -139,12 +139,12 @@ def create_app(
             "service": "service-image-reader",
             "description": "A generic queued image interpretation service. It forwards the image and prompt to the model and returns the model output as raw text without validating the output format.",
             "behavior": {
-                "image_preprocessing": "The service downloads the image (or loads an uploaded file stored with a file:// URL) and resizes it so the longest edge is at most 640 pixels before inference.",
+                "image_preprocessing": "The service downloads the image (or loads an uploaded file stored with a file:// URL) and only downscales it if the longest edge exceeds 2560 pixels (IMAGE_READ_MAX_IMAGE_EDGE), so screenshots keep their native resolution for inference.",
                 "result_contract": "The service stores and returns the model output as raw text in job.result_text. Applications must validate JSON or any other schema themselves.",
                 "failure_contract": "If inference fails, the job status becomes failed and the error text is returned in job.error.",
-                "runtime_architecture": "FastAPI and the SQLite queue stay in the main process. GPU inference runs inside a dedicated subprocess that is started on demand.",
+                "runtime_architecture": "FastAPI and the SQLite queue stay in the main process. GPU inference runs Qwen3-VL-4B-Instruct with NF4 4-bit quantization inside a dedicated subprocess that is started on demand.",
                 "gpu_worker_idle_shutdown": "If the GPU subprocess stays idle for 10 seconds after finishing a job, it exits completely so the process address space and GPU allocations are released together.",
-                "job_retention": "Completed jobs are deleted after they are older than 24 hours. Uploaded files referenced by file:// URLs are deleted together with their jobs. The worker performs cleanup every 3 hours.",
+                "job_retention": "Uploaded files referenced by file:// URLs are deleted as soon as their job completes (succeeded or failed). Completed job records are deleted after they are older than 24 hours; the worker performs cleanup every 3 hours.",
             },
             "endpoints": [
                 {

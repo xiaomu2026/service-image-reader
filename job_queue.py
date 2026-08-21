@@ -188,6 +188,7 @@ class JobQueue:
                     (str(exc), self._now_fn(), job_id),
                 )
                 conn.commit()
+            self._delete_upload_file(str(row["image_url"]))
             return job_id
 
         with self._connect() as conn:
@@ -196,7 +197,17 @@ class JobQueue:
                 (str(result), self._now_fn(), job_id),
             )
             conn.commit()
+        self._delete_upload_file(str(row["image_url"]))
         return job_id
+
+    def _delete_upload_file(self, image_url: str) -> None:
+        upload_path = _upload_path_from_job_url(image_url)
+        if upload_path is None:
+            return
+        try:
+            upload_path.unlink(missing_ok=True)
+        except OSError:
+            pass
 
     def _row_to_job(self, row: sqlite3.Row) -> dict[str, Any]:
         row_keys = set(row.keys())
